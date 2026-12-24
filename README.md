@@ -13,6 +13,15 @@ Turn a Google Sheet of wines into a mobile-friendly site that shows which bottle
    - **Someone already runs a Cave Vinum site:** send them the CSV link. Your cave will appear at their address, for example `https://example.com/alice/`.
    - **On your own:** fork this repository, connect it to a static host (for example Cloudflare Pages: build command `npm run build`, output directory `dist`), and set `INVENTORIES` as described below.
 
+## Exploring a cellar
+
+Open `/demo/` after building, or open `dist/demo/index.html` directly. The artwork and controls are embedded in the generated HTML. No external fonts or JavaScript are required.
+
+- **Que boire ce soir ?** uses the original drinking priority within the current filters, even when the gallery is sorted differently. Wines to keep, incomplete entries and empty bottles are excluded.
+- **Apogées** shows the whole cellar by last drinking year. Choosing a year replaces the current filters. The colour and maturity totals count bottles; dish choices count matching wines.
+- Use `/` to search, then open a wine for notes and pairings. Swipe or use the arrow keys to move between wines. Press Escape to close.
+- Hearts save the wine name, vintage, region and colour in this browser’s local storage, keyed by cellar path. They never update the CSV or sync across devices. If storage is unavailable, favorites last until the page reloads.
+
 ## Configuration
 
 `INVENTORIES` is the only setting. It is a JSON array with one entry per cave, even if there is only one:
