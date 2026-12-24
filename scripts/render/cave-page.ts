@@ -81,7 +81,10 @@ function timeline(w: Wine, { scale, year }: CardLayout): string {
 
 function details(w: Wine, layout: CardLayout): string {
   const tags = w.tags.map((t) => `<li data-tag="${esc(norm(t))}">${esc(t)}</li>`).join("");
-  const notes = w.notes.split(NOTES_SEPARATOR).map((note) => esc(note)).join("<br>");
+  const notes = w.notes
+    .split(NOTES_SEPARATOR)
+    .map((note) => esc(note))
+    .join("<br>");
   return `<div class="extra">
     <p>${description(w, layout.year)}</p>${timeline(w, layout)}
     ${tags ? `<h4>Accords mets-vins</h4><ul>${tags}</ul>` : ""}
